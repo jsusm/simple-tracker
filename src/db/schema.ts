@@ -8,7 +8,7 @@ export const activities = s.sqliteTable("activities", {
   type: s.text({ enum: ActivitiesTypes }).notNull(),
   name: s.text().notNull(),
   description: s.text(),
-  createdAt: s.integer({ mode: 'timestamp_ms' }).notNull().default(sql`unixepoch() * 1000`),
+  createdAt: s.integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`),
 })
 
 export const activityQualitiesLabels = s.sqliteTable("activity_qualities_labels", {
@@ -16,7 +16,7 @@ export const activityQualitiesLabels = s.sqliteTable("activity_qualities_labels"
   label: s.text().notNull(),
   order: s.integer().notNull(),
   activityId: s.integer("activity_id").notNull().references(() => activities.id, { onDelete: 'cascade' }),
-  createdAt: s.integer({ mode: 'timestamp_ms' }).notNull().default(sql`unixepoch() * 1000`),
+  createdAt: s.integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`),
 })
 
 export const activityRecords = s.sqliteTable("activity_record", {
@@ -25,6 +25,6 @@ export const activityRecords = s.sqliteTable("activity_record", {
   floatValue: s.real('floatValue').notNull().default(0),
   type: s.text({ enum: ActivitiesTypes }).notNull(),
   note: s.text(),
-  createdAt: s.integer({ mode: 'timestamp_ms' }).notNull().default(sql`unixepoch() * 1000`),
+  createdAt: s.integer({ mode: 'timestamp_ms' }).notNull().default(sql`(unixepoch() * 1000)`),
   activityId: s.integer('activity_id').notNull().references(() => activities.id, { onDelete: 'cascade' })
 })
