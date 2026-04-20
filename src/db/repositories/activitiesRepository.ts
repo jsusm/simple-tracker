@@ -37,7 +37,6 @@ type CreateActivityRecordPayload = {
   value: number,
   type: ActivityType,
   note?: string,
-  timestamp: string,
   activityId: number,
 }
 type PatchActivityRecordPayload = Omit<CreateActivityRecordPayload, 'activityId'> & {
@@ -63,7 +62,7 @@ export async function createActivity(ctx: ActivityRepositoryContext, payload: Cr
   }
 }
 
-export async function updateActivity(ctx: ActivityRepositoryContext, payload: PatchActivityPayload) {
+export async function patchActivity(ctx: ActivityRepositoryContext, payload: PatchActivityPayload) {
   const { activityQualitiesLabels, activityId, ...activityData } = payload
   await db.update(activities).set({ ...activityData }).where(eq(activities.id, activityId))
   await deleteQualities(ctx, { activityId })
@@ -88,12 +87,12 @@ function getRecordValues(type: ActivityType, value: number){
   return {intValue, floatValue}
 }
 
-export async function insertRecord(_: ActivityRepositoryContext, payload: CreateActivityRecordPayload) {
+export async function createRecord(_: ActivityRepositoryContext, payload: CreateActivityRecordPayload) {
   const {intValue, floatValue} = getRecordValues(payload.type, payload.value)
   await db.insert(activityRecords).values({ intValue, floatValue, type: payload.type, note: payload.note, activityId: payload.activityId })
 }
 
-export async function updateRecord(_: ActivityRepositoryContext, payload: PatchActivityRecordPayload) {
+export async function patchRecord(_: ActivityRepositoryContext, payload: PatchActivityRecordPayload) {
   const {intValue, floatValue} = getRecordValues(payload.type, payload.value)
 
   await db.update(activityRecords).set({ intValue, floatValue, type: payload.type, note: payload.note }).where(eq(activityRecords.id, payload.recordId))

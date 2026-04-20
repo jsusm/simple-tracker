@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import * as s from "drizzle-orm/sqlite-core";
 
-const ActivitiesTypes = ['binary', 'numeric', 'qualitative'] as const
+export const ActivitiesTypes = ['binary', 'numeric', 'qualitative'] as const
 
 export const activities = s.sqliteTable("activities", {
   id: s.integer().primaryKey({ autoIncrement: true }).notNull(),
