@@ -107,16 +107,17 @@ export async function getActivities(_: ActivityRepositoryContext) {
 }
 
 export async function getActivity(_: ActivityRepositoryContext, payload: {activityId: number}) {
-  const activity = (await db.select().from(activities).where(eq(activities.id, payload.activityId))).at(0)
-  if(!activity) {
+  const activityResults = (await db.select().from(activities).where(eq(activities.id, payload.activityId))).at(0)
+  if(!activityResults) {
     throw new ActivityRepositoryError("Activity Not Found")
   }
 
-  let qualitativeLabels: typeof activityQualitiesLabels.$inferSelect[];
+  let qualitativeLabels: typeof activityQualitiesLabels.$inferSelect[] = [];
 
-  if(activity.type === 'qualitative') {
+  if(activityResults.type === 'qualitative') {
      qualitativeLabels = await db.select().from(activityQualitiesLabels).where(eq(activityQualitiesLabels.activityId, payload.activityId))
   }
+  return { activities: activityResults, qualitativeLabels }
 }
 
 export async function getActivityRecords(_: ActivityRepositoryContext, payload: {activityId: number, offset: number, limit: number }){
