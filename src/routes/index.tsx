@@ -29,7 +29,7 @@ function App() {
           <ItemGroup className="grid grid-cols-1 md:grid-cols-3">
             {activities.map((activity) => (
               <Item key={activity.id} variant="outline" className="gap-3 p-4" size="xs" asChild>
-                <Link to="/">
+                <Link to="/activities/$activityId" params={{ activityId: String(activity.id) }}>
                   <ItemContent>
                     <ItemHeader className="items-start gap-3">
                       <div className="space-y-1">

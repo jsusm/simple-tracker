@@ -117,7 +117,7 @@ export async function getActivity(_: ActivityRepositoryContext, payload: {activi
   if(activityResults.type === 'qualitative') {
      qualitativeLabels = await db.select().from(activityQualitiesLabels).where(eq(activityQualitiesLabels.activityId, payload.activityId))
   }
-  return { activities: activityResults, qualitativeLabels }
+  return { activity: activityResults, qualitativeLabels }
 }
 
 export async function getActivityRecords(_: ActivityRepositoryContext, payload: {activityId: number, offset: number, limit: number }){
