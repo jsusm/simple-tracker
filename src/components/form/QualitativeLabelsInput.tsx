@@ -79,7 +79,7 @@ export function QualitativeLabelsInput({
         {labels.length ? (
           <div className="space-y-2">
             {labels.map((labelValue, index) => (
-              <div key={`${index}-${labelValue}`} className="flex items-center gap-2 rounded-lg border p-2">
+              <div key={index} className="flex items-center gap-2 rounded-lg border p-2">
                 <Input
                   value={labelValue}
                   onChange={(event) => renameLabel(index, event.target.value)}
