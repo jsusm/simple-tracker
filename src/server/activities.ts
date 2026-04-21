@@ -39,7 +39,7 @@ export const getActivitySchema = z.object({
 
 export const paginationSchema = z.object({
   limit: z.number().gte(1).int(),
-  offset: z.number().gte(1).int(),
+  offset: z.number().gte(0).int(),
 })
 
 export const getRecordsSchema = getActivitySchema.extend(paginationSchema.shape)
