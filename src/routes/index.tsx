@@ -1,8 +1,9 @@
 import { buttonVariants } from '#/components/ui/button'
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#/components/ui/empty'
+import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemHeader, ItemTitle } from '#/components/ui/item'
 import { getActivities } from '#/server/activities'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { BookUserIcon } from 'lucide-react'
+import { BookUserIcon, ChevronRightIcon } from 'lucide-react'
 
 export const Route = createFileRoute('/')({
   component: App,
@@ -14,9 +15,9 @@ export const Route = createFileRoute('/')({
 function App() {
   const { activities } = Route.useLoaderData()
   return (
-    <div className='mx-auto max-w-5xl py-8'>
-      <header className="flex justify-between items-center">
-        <h2 className="scroll-m-20 pb-2 text-2xl font-semibold tracking-tight first:mt-0">Activities</h2>
+    <div className='mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-8'>
+      <header className="flex items-center justify-between gap-4">
+        <h2 className="scroll-m-20 text-2xl font-semibold tracking-tight first:mt-0">Activities</h2>
         <div>
           <Link to="/activities/new" className={buttonVariants()}>
             Create Activity
@@ -25,9 +26,27 @@ function App() {
       </header>
       <main>
         {activities.length ? (
-          <ul>
-            {activities.map(a => (<li>{a.name}</li>))}
-          </ul>
+          <ItemGroup className="grid grid-cols-1 md:grid-cols-3">
+            {activities.map((activity) => (
+              <Item key={activity.id} variant="outline" className="gap-3 p-4" size="xs" asChild>
+                <Link to="/">
+                  <ItemContent>
+                    <ItemHeader className="items-start gap-3">
+                      <div className="space-y-1">
+                        <ItemTitle>{activity.name}</ItemTitle>
+                        <ItemDescription className="line-clamp-1">
+                          {activity.description || 'No description yet.'}
+                        </ItemDescription>
+                      </div>
+                    </ItemHeader>
+                  </ItemContent>
+                  <ItemActions>
+                    <ChevronRightIcon className='size-4' />
+                  </ItemActions>
+                </Link>
+              </Item>
+            ))}
+          </ItemGroup>
         ) : (
           <Empty>
             <EmptyHeader>
