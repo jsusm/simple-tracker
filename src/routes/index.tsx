@@ -1,31 +1,52 @@
-import { db } from '#/db'
-import { createFileRoute } from '@tanstack/react-router'
-import { createServerFn } from '@tanstack/react-start'
-
-const getDbUrl = createServerFn().handler(() => {
-  return process.env.TURSO_DATABASE_URL
-})
-
-const useDb = createServerFn().handler(async () => {
-  const result = await db.run("select 1")
-  const r = result.rows.at(0)
-  console.log({r})
-  return "1"
-})
+import { buttonVariants } from '#/components/ui/button'
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '#/components/ui/empty'
+import { getActivities } from '#/server/activities'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { BookUserIcon } from 'lucide-react'
 
 export const Route = createFileRoute('/')({
   component: App,
-  loader() {
-    return { dburl: getDbUrl(), db: useDb()}
+  async loader() {
+    return { activities: await getActivities() }
   }
 })
 
 function App() {
-  const { dburl } = Route.useLoaderData()
+  const { activities } = Route.useLoaderData()
   return (
-    <div>
-      <h1>hello world</h1>
-      <p>DB url is: {dburl}</p>
+    <div className='mx-auto max-w-5xl py-8'>
+      <header className="flex justify-between items-center">
+        <h2 className="scroll-m-20 pb-2 text-2xl font-semibold tracking-tight first:mt-0">Activities</h2>
+        <div>
+          <Link to="/activities/new" className={buttonVariants()}>
+            Create Activity
+          </Link>
+        </div>
+      </header>
+      <main>
+        {activities.length ? (
+          <ul>
+            {activities.map(a => (<li>{a.name}</li>))}
+          </ul>
+        ) : (
+          <Empty>
+            <EmptyHeader>
+              <EmptyMedia variant='icon'>
+                <BookUserIcon />
+              </EmptyMedia>
+              <EmptyTitle>No Activities yet</EmptyTitle>
+              <EmptyDescription>
+                You haven't created any activity yet. Get started by creating your first activity.
+              </EmptyDescription>
+            </EmptyHeader>
+            <EmptyContent>
+              <Link to="/activities/new" className={buttonVariants()}>
+                Create New Activity
+              </Link>
+            </EmptyContent>
+          </Empty>
+        )}
+      </main>
     </div>
   )
 }
