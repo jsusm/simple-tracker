@@ -13,7 +13,9 @@ export function TextField({ label, description, ...props }: ComponentProps<typeo
       </FieldLabel>
       <FieldDescription>{description}</FieldDescription>
       <Input {...props} value={field.state.value} onChange={e => field.handleChange(e.target.value)} />
-      <FieldError errors={field.state.meta.errors} />
+      {!field.state.meta.isValid && !field.state.meta.isPristine ? (
+        <FieldError errors={field.state.meta.errors} />
+      ) : null}
     </Field>
   )
 }

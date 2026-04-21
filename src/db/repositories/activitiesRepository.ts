@@ -15,7 +15,7 @@ export class ActivityRepositoryError extends Error {
 export type ActivityRepositoryContext = {
 }
 
-type ActivityType = 'binary' | 'numeric' | 'qualitative'
+export type ActivityType = 'binary' | 'numeric' | 'qualitative'
 
 type CreateActivityPayload = {
   type: ActivityType,

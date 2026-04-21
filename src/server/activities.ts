@@ -3,9 +3,10 @@ import { ActivitiesTypes } from '../db/schema'
 import { createServerFn } from '@tanstack/react-start'
 import * as activityRepo from '#/db/repositories/activitiesRepository'
 
+// TODO: separate schema from server logic, schemas can be used in the client as well
 export const createActivitySchema = z.object({
   type: z.literal(ActivitiesTypes),
-  name: z.string(),
+  name: z.string().min(1),
   description: z.string().optional(),
   activityQualitiesLabels: z.array(z.string().min(1)).optional()
 })

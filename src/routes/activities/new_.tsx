@@ -1,25 +1,47 @@
 import { Breadcrumb, BreadcrumbList, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbItem, BreadcrumbPage } from '#/components/ui/breadcrumb'
 import { Button } from '#/components/ui/button'
 import { FieldGroup, FieldLegend, FieldSet } from '#/components/ui/field'
+import { Spinner } from '#/components/ui/spinner'
 import { useAppForm } from '#/hooks/form'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createActivity, createActivitySchema } from '#/server/activities'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/activities/new_')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+
+  const createActivityMutation = useMutation({
+    mutationFn: createActivity,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['activities'] })
+    }
+  })
+
   const form = useAppForm({
     defaultValues: {
-      type: '',
+      type: 'numeric',
       name: '',
       description: '',
-      activityQualitiesLabels: [],
+      activityQualitiesLabels: [] as string[],
     },
+    validators: {
+      onChange: createActivitySchema,
+    },
+    async onSubmit({ value, formApi }) {
+      const data = createActivitySchema.parse(value)
+      await createActivityMutation.mutateAsync({ data })
+      formApi.reset()
+      navigate({ to: '/'})
+    }
   })
 
   return (
-    <div className='mx-auto max-w-5xl py-8 space-y-8'>
+    <div className='mx-auto max-w-5xl py-8 space-y-8 px-4 sm:px-8'>
       <header className=''>
         <Breadcrumb>
           <BreadcrumbList>
@@ -87,9 +109,14 @@ function RouteComponent() {
                   ) : null
                 }
               </form.Subscribe>
-              <Button type="submit" className="w-fit">
-                Save Activity
-              </Button>
+              <form.Subscribe selector={(state) => state.isSubmitting}>
+                {(isSubmitting) => (
+                  <Button type="submit" className="w-full sm:w-fit" disabled={isSubmitting}>
+                    {isSubmitting ? <Spinner /> : null}
+                    {isSubmitting ? 'Saving Activity...' : 'Save Activity'}
+                  </Button>
+                )}
+              </form.Subscribe>
             </FieldGroup>
           </FieldGroup>
         </form>
