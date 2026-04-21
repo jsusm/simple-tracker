@@ -1,4 +1,5 @@
 import { Breadcrumb, BreadcrumbList, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbItem, BreadcrumbPage } from '#/components/ui/breadcrumb'
+import { Button } from '#/components/ui/button'
 import { FieldGroup, FieldLegend, FieldSet } from '#/components/ui/field'
 import { useAppForm } from '#/hooks/form'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -13,9 +14,10 @@ function RouteComponent() {
       type: '',
       name: '',
       description: '',
-      activityQualitiesLabels: '',
-    }
+      activityQualitiesLabels: [],
+    },
   })
+
   return (
     <div className='mx-auto max-w-5xl py-8 space-y-8'>
       <header className=''>
@@ -33,7 +35,7 @@ function RouteComponent() {
           </BreadcrumbList>
         </Breadcrumb>
       </header>
-      <main className="max-w-sm">
+      <main className="max-w-xl">
         <form onSubmit={(e) => {
           e.preventDefault()
           form.handleSubmit()
@@ -69,6 +71,25 @@ function RouteComponent() {
                   />
                 )}
               />
+              <form.Subscribe selector={(state) => state.values.type}>
+                {(activityType) =>
+                  activityType === 'qualitative' ? (
+                    <form.AppField
+                      name="activityQualitiesLabels"
+                      children={(field) => (
+                        <field.QualitativeLabelsInput
+                          label="Possible values"
+                          description="Add the labels that describe this activity, then reorder them from best to worst or however you prefer."
+                          placeholder="Very good"
+                        />
+                      )}
+                    />
+                  ) : null
+                }
+              </form.Subscribe>
+              <Button type="submit" className="w-fit">
+                Save Activity
+              </Button>
             </FieldGroup>
           </FieldGroup>
         </form>
