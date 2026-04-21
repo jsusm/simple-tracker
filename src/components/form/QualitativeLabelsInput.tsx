@@ -4,6 +4,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '#/components/ui
 import { Input } from '#/components/ui/input'
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import { useState } from 'react'
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '../ui/input-group'
 
 type QualitativeLabelsInputProps = {
   label: string
@@ -79,41 +80,42 @@ export function QualitativeLabelsInput({
         {labels.length ? (
           <div className="space-y-2">
             {labels.map((labelValue, index) => (
-              <div key={index} className="flex items-center gap-2 rounded-lg border p-2">
-                <Input
-                  value={labelValue}
-                  onChange={(event) => renameLabel(index, event.target.value)}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-sm"
-                  onClick={() => moveLabel(index, -1)}
-                  disabled={index === 0}
-                  aria-label={`Move ${labelValue || `label ${index + 1}`} up`}
-                >
-                  <ArrowUpIcon />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-sm"
-                  onClick={() => moveLabel(index, 1)}
-                  disabled={index === labels.length - 1}
-                  aria-label={`Move ${labelValue || `label ${index + 1}`} down`}
-                >
-                  <ArrowDownIcon />
-                </Button>
-                <Button
-                  type="button"
-                  variant="destructive"
-                  size="icon-sm"
-                  onClick={() => removeLabel(index)}
-                  aria-label={`Delete ${labelValue || `label ${index + 1}`}`}
-                >
-                  <Trash2Icon />
-                </Button>
-              </div>
+                <InputGroup>
+                  <InputGroupInput
+                    value={labelValue}
+                    onChange={(event) => renameLabel(index, event.target.value)}
+                  />
+                  <InputGroupAddon align={"inline-end"}>
+                    <InputGroupButton
+                      type="button"
+                      variant='ghost'
+                      size="icon-xs"
+                      onClick={() => moveLabel(index, -1)}
+                      aria-label={`Move ${labelValue || `label ${index + 1}`} up`}
+                    >
+                      <ArrowUpIcon />
+                    </InputGroupButton>
+                    <InputGroupButton
+                      type="button"
+                      variant="ghost"
+                      size="icon-xs"
+                      onClick={() => moveLabel(index, 1)}
+                      aria-label={`Move ${labelValue || `label ${index + 1}`} down`}
+                    >
+                      <ArrowDownIcon />
+                    </InputGroupButton>
+
+                    <InputGroupButton
+                      type="button"
+                      variant="destructive"
+                      size="icon-xs"
+                      onClick={() => removeLabel(index)}
+                      aria-label={`Delete ${labelValue || `label ${index + 1}`}`}
+                    >
+                      <Trash2Icon />
+                    </InputGroupButton>
+                  </InputGroupAddon>
+                </InputGroup>
             ))}
           </div>
         ) : (
