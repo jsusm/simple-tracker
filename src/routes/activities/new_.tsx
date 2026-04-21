@@ -70,13 +70,21 @@ function RouteComponent() {
               <form.AppField
                 name="name"
                 children={(field) => (
-                  <field.TextField label="Name" description="" />
+                  <field.TextField
+                    label="Name"
+                    description=""
+                    placeholder="Mood"
+                  />
                 )}
               />
               <form.AppField
                 name="description"
                 children={(field) => (
-                  <field.TextField label="Description" description="" />
+                  <field.TextField
+                    label="Description"
+                    description=""
+                    placeholder="Track how you feel throughout the day"
+                  />
                 )}
               />
               <form.AppField
